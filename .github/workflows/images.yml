@@ -1,0 +1,38 @@
+# Container image with keywitness-agent and keywitness-witness: ghcr.io/clm-mt/keywitness
+# Built natively on amd64 and arm64 runners on every push to main, then merged into one tag.
+name: images
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/keywitness
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: |
+          docker build -f deploy/docker/Dockerfile -t "$IMAGE:${{ github.sha }}-${{ matrix.arch }}" .
+          docker run --rm "$IMAGE:${{ github.sha }}-${{ matrix.arch }}" keywitness-witness --help > /dev/null
+          docker push "$IMAGE:${{ github.sha }}-${{ matrix.arch }}"
+  merge:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: |
+          for t in latest ${{ github.sha }}; do
+            docker buildx imagetools create -t "$IMAGE:$t" "$IMAGE:${{ github.sha }}-amd64" "$IMAGE:${{ github.sha }}-arm64"
+          done

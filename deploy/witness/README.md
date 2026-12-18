@@ -14,14 +14,13 @@ new proofs until it is back, so run it like any other production dependency.
 You need the log's trust file (for the public test log: `lab/trust-public.json` in this repository).
 
 ```bash
-make build                                   # release binaries + image keywitness-lab:dev
 docker run -d --name keywitness-witness --restart unless-stopped \
   -p 127.0.0.1:8000:8000 \
   -v keywitness-witness:/var/lib/keywitness \
   -v "$PWD/lab/trust-public.json:/etc/keywitness/trust.json:ro" \
   -e TRUST_FILE=/etc/keywitness/trust.json \
   -e KEY_FILE=/var/lib/keywitness/witness.key \
-  keywitness-lab:dev keywitness-witness
+  ghcr.io/clm-mt/keywitness keywitness-witness
 docker logs keywitness-witness | grep public_key
 ```
 

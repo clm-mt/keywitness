@@ -58,6 +58,7 @@ The product claim is *"nobody, including CLM, can substitute your key without yo
       honest limits) and a list of prospect types: `docs/product/ONE-PAGER.md`,
       `docs/product/CONVERSATIONS.md` (questions and go/change/stop rule). *Done 2026-12-10.*
 - [ ] Five conversations with app or security teams (fintech, crypto wallets, health, public sector).
+      Step-by-step guide with messages: `docs/product/PLAYBOOK.md`.
 - **Exit:** written notes from five conversations; go / change / stop decision on Track A.
 
 ### M3. SDK v0 (Claude; after M2 says go)
@@ -78,8 +79,8 @@ The product claim is *"nobody, including CLM, can substitute your key without yo
       the server presents on this machine (`CERT=tls://127.0.0.1:443`; no file access, never over
       the Internet). Tested with Caddy (own ACME/internal CA), stock nginx and Apache httpd
       (`scripts/server-integrations.sh`); agent 0.2.0 packages published. *Done 2026-12-10.*
-- [ ] Docker image of the agent (sidecar for Caddy/Traefik containers) on a public registry
-      (Marco: choose the registry/account).
+- [x] Docker image (agent + witness), `ghcr.io/clm-mt/keywitness`, amd64 and arm64, built by
+      `.github/workflows/images.yml` on every push. *2026-12-18.*
 - [ ] Ten outside sites in the public log (Marco: find willing owners).
 - **Exit:** ten sites not run by CLM, onboarded without our hands on their servers.
 

@@ -1,43 +1,51 @@
 # Request: add the KeyWitness test log to the witness-network.org staging list (roadmap M4)
 
-Process (checked 2026-12-10, https://witness-network.org/participate/): a **human** operator emails
-`participate@lists.witness-network.org` (the page says requests from AI agents may be ignored).
+Process (checked 2026-12-10, https://witness-network.org/participate/): a human operator emails
+`participate@lists.witness-network.org`. The page says requests from AI agents may be ignored.
 Discussion also happens in `#witness-network` (OFTC, matrix.org, transparency.dev Slack).
 Lists: testing, staging (production not yet available). Format reference:
 https://github.com/transparency-dev/witness-network/blob/main/log-list-format.md
 
-## Email (send from your own address; fill in the contact line)
+## Email (send from your own address)
 
-> **Subject:** Log list request (staging): clm.mt/keywitness/log/0
+To: participate@lists.witness-network.org
+Subject: Log list request (staging): clm.mt/keywitness/log/0
+
+> Hi,
 >
-> Hello,
+> I'd like to get our log onto the staging list, please.
 >
-> I'd like to request that the KeyWitness test log be added to the staging log list.
+> Origin line: clm.mt/keywitness/log/0
 >
-> **Origin line:** `clm.mt/keywitness/log/0`
+> Public key: clm.mt/keywitness/log/0+f265119b+AQOLP65YIwJiDz/lu3r/PxILbUOEGAYfBj/5bBHazExK
 >
-> **Public key:** `clm.mt/keywitness/log/0+f265119b+AQOLP65YIwJiDz/lu3r/PxILbUOEGAYfBj/5bBHazExK`
+> Add-checkpoint rate: we send a request when the tree grows (new site registrations and key
+> rotations, a handful a day at the moment) and otherwise refresh at most every 30 minutes. So
+> roughly 100 requests a day at the very most.
 >
-> **Add-checkpoint rate:** the log asks for a new cosignature when the tree grows (site
-> registrations and key rotations, a few per day today) and otherwise refreshes at most every
-> 30 minutes, so at most about 100 requests per day.
+> Log list: staging
 >
-> **Log list:** staging
+> Contact: <your email address>, or issues at https://github.com/clm-mt/keywitness
 >
-> **Contact information:** <your email address or https://github.com/clm-mt/keywitness/issues>
+> Some background, in case it helps. KeyWitness is a research project I run at CLM Labs
+> (Apache-2.0). A website binds its TLS keys to a public identity, and clients only accept keys
+> that identity has authorised. Our own witnesses replay and validate every entry, but they're all
+> run by us, which is exactly the weakness I want to fix. With cosignatures from independent
+> witnesses, no one (us included) could show different clients different histories.
 >
-> **Other useful information:** KeyWitness is a research project (CLM Labs, Apache-2.0,
-> https://github.com/clm-mt/keywitness). Websites bind their TLS keys to a public identity, and
-> clients accept only keys that identity authorises. Entries are validated by our own witnesses.
-> We'd like independent C2SP witnesses to protect against split views, so that no single operator,
-> including us, can show different clients different histories. The log is RFC 6962/9162 Merkle,
-> its checkpoints follow c2sp.org/tlog-checkpoint, and it calls witnesses with c2sp.org/tlog-witness.
-> We tested this against litewitness (torchwood v0.11.0). The current checkpoint is at
-> https://keywitness.clm.mt/log/v0/checkpoint.note. The log is a test log with a lifetime of at
-> least 2027; it may be reset with notice while the protocol is in draft.
+> The log uses an RFC 6962/9162 Merkle tree, checkpoints follow tlog-checkpoint, and it talks to
+> witnesses with tlog-witness. I tested the whole path against litewitness (torchwood v0.11.0)
+> before writing to you. The current checkpoint is here:
+> https://keywitness.clm.mt/log/v0/checkpoint.note
 >
-> Thank you,
+> It's a test log. I plan to keep it running through at least 2027, but while the protocol is
+> still a draft I may have to reset it, and I'd give notice on this list first.
+>
+> Thanks,
 > Marco Grima
+
+Before sending, check two things in the email: the contact address (change it if you prefer a
+different one) and the commitment to keep the log running through 2027 with notice before a reset.
 
 ## After it is listed (Claude)
 

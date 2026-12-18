@@ -11,6 +11,10 @@ Debian/Ubuntu (glibc ≥ 2.31):
     curl -LO https://keywitness.clm.mt/downloads/keywitness-agent_0.2.0_amd64.deb   # or _arm64.deb
     sudo apt install ./keywitness-agent_0.2.0_amd64.deb
 
+Docker (amd64/arm64): `ghcr.io/clm-mt/keywitness` contains `keywitness-agent` and
+`keywitness-witness`; settings are the same environment variables, the identity lives in
+`/etc/keywitness` (mount a volume there).
+
 Other Linux: unpack `keywitness-agent-0.2.0-linux-x64.tar.gz` (or `-arm64`), then
 `sudo install -m755 keywitness-agent /usr/bin/`, `sudo useradd --system --shell /usr/sbin/nologin keywitness-agent`,
 `sudo install -d -m700 -o keywitness-agent /etc/keywitness`, copy `keywitness-agent.service` to

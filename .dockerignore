@@ -1,0 +1,9 @@
+target
+fuzz/target
+dist
+lab/bin
+lab/public-secrets
+lab/secrets
+lab/public-legacy
+**/*.key
+.git
