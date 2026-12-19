@@ -66,7 +66,7 @@ PY
 sed -i "s/\"log_key\":\"\"/\"log_key\":\"$LOG_PK\"/" "$W/trust.json"
 
 ORIGIN=$ORIGIN KEY_FILE=$W/log.key NOTE_KEY_FILE=$W/note.key TRUST_FILE=$W/trust.json WITNESS_URLS= \
-  EXTERNAL_WITNESS_URLS="$WNAME http://127.0.0.1:$WPORT" STATE_DIR=$W/log INTERVAL_SECS=1 LISTEN=127.0.0.1:$LOGPORT \
+  EXTERNAL_IN_EVIDENCE=true EXTERNAL_WITNESS_URLS="$WNAME http://127.0.0.1:$WPORT" STATE_DIR=$W/log INTERVAL_SECS=1 LISTEN=127.0.0.1:$LOGPORT \
   RUST_LOG=warn $BIN/keywitness-log > "$W/log.out" 2>&1 & LOGPID=$!
 L=http://127.0.0.1:$LOGPORT
 pass() { echo "PASS $*"; }

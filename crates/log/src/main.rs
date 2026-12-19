@@ -52,6 +52,11 @@ struct Args {
     /// Their verifier keys and quorum come from the trust file.
     #[arg(long, env = "EXTERNAL_WITNESS_URLS", default_value = "")]
     external_witness_urls: String,
+    /// Also put external cosignatures into evidence bundles (/v0/checkpoint, /v0/evidence). Off by
+    /// default: clients released before ADR-0014 reject a bundle that carries them, so they stay
+    /// in /v0/checkpoint.note only until every client is updated.
+    #[arg(long, env = "EXTERNAL_IN_EVIDENCE", default_value_t = false)]
+    external_in_evidence: bool,
 }
 
 struct ExtWitness {
@@ -86,6 +91,7 @@ struct App {
     inner: Arc<Mutex<Inner>>,
     key: Arc<SigningKey>,
     note_key: Option<Arc<SigningKey>>,
+    external_in_evidence: bool,
     policy: Arc<WitnessPolicy>,
     http: reqwest::Client,
 }
@@ -452,7 +458,9 @@ async fn round(app: &App) {
         }
     }
     let (note, ext) = external_round(app, &cp, &snapshot).await;
-    sc.external = ext.iter().map(|s| s.to_external()).collect();
+    if app.external_in_evidence {
+        sc.external = ext.iter().map(|s| s.to_external()).collect();
+    }
     let mut g = app.inner.lock().unwrap();
     for (i, r, size) in results {
         let w = &mut g.witnesses[i];
@@ -534,6 +542,7 @@ async fn main() -> anyhow::Result<()> {
         external.push(ExtWitness { vkey, url: url.trim().into(), size: 0, cached: None, last_error: None });
     }
     anyhow::ensure!(policy.external.quorum == 0 || note_key.is_some(), "external_quorum needs NOTE_KEY_FILE");
+    anyhow::ensure!(policy.external.quorum == 0 || a.external_in_evidence, "external_quorum needs EXTERNAL_IN_EVIDENCE=true");
     anyhow::ensure!(external.len() >= policy.external.quorum as usize, "fewer external witness URLs than external_quorum");
     std::fs::create_dir_all(&a.state_dir)?;
     let entries_file = format!("{}/entries.bin", a.state_dir);
@@ -558,6 +567,7 @@ async fn main() -> anyhow::Result<()> {
         inner: Arc::new(Mutex::new(Inner { working, published: None, witnesses, external, published_note: None, entries_file })),
         key: Arc::new(key),
         note_key,
+        external_in_evidence: a.external_in_evidence,
         policy: Arc::new(policy),
         http: reqwest::Client::builder().timeout(Duration::from_secs(5)).build()?,
     };

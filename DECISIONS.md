@@ -173,3 +173,11 @@ no shared transparency); requiring the owner's witness at the log (would let the
 Consequences: the owner's witness is an availability dependency for the owner's own app only. Each
 witness replays the whole shared log; fine for a handful of customers, to be measured before many.
 Track A continues only if M2 (five conversations) says go.
+Amendment 2026-12-19: the "encoding unchanged while empty" argument held only while the list was
+empty. When the first real external cosignature (Geomys Navigli) entered the evidence, clients
+built before ADR-0014 rejected the bundle (trailing bytes) and the demo's proof went stale for about
+8 minutes. External cosignatures now go into `/v0/checkpoint.note` only; `EXTERNAL_IN_EVIDENCE=true`
+(required for `external_quorum > 0`) puts them into evidence once every released client (agent,
+Firefox add-on, Min, Fulguris) has been rebuilt with ADR-0014 support. Lesson: an optional
+trailing field is not forward compatible with strict decoders; future wire additions need a
+version bump or a separate channel.

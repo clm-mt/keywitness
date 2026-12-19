@@ -11,5 +11,10 @@
     "00010020728205d83b75f768a696d9eaad6a67eab6710c028ac963707b831595bf91fbfc",
     "00010020a0a5cd009495dd10bc084c06fe2bd43f5b9ca3bccd2f5066de6362953e822cf4",
     "00010020033c122025034934dadc590b24a8f4d44acdec37e7b3e545bbe3c970eec1199d"
-  ]
+  ],
+  "external_witnesses": [
+    "witness.navigli.sunlight.geomys.org+a3e00fe2+BNy/co4C1Hn1p+INwJrfUlgz7W55dSZReusH/GhUhJ/G"
+  ],
+  "external_quorum": 0,
+  "max_external_age_secs": 3600
 }
