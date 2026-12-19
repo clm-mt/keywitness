@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "KeyWitness",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Decentralised web authentication (research, CLM Labs): for sites with a KeyWitness identity, Firefox accepts only the keys that identity authorises, even if a certificate authority vouches for another.",
   "homepage_url": "https://keywitness.clm.mt",
   "browser_specific_settings": {

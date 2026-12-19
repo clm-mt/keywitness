@@ -73,9 +73,11 @@ The product claim is *"nobody, including CLM, can substitute your key without yo
       2026-12-18; listed on the witness-network.org **testing** list (staging later, for a stable log).
 - [x] Geomys's witness (witness.navigli.sunlight.geomys.org) cosigns every public checkpoint since
       2026-12-19, verifiable in `/log/v0/checkpoint.note`. *Not yet inside site proofs (ADR-0014 amendment).*
-- [ ] Rebuild and release all clients with ADR-0014 support (Firefox add-on, Min, Fulguris), then set
-      `EXTERNAL_IN_EVIDENCE=true` on the log and `external_quorum: 1` in the trust file.
-- [ ] Turn on `external_quorum` in the public trust file and browsers once one cosigns.
+- [x] 2026-12-19: all clients rebuilt and released (Firefox add-on 0.4.0 signed by Mozilla, Min Linux/Windows,
+      Fulguris Android); `EXTERNAL_IN_EVIDENCE=true` on the log; `external_quorum: 1` in the public trust file
+      and every bundled client trust. A site proof without Geomys's cosignature is now refused.
+- [ ] A second independent witness, then require 1 of 2 (removes the single third-party dependency, R-WIT-EXT-1).
+- [ ] Ask witness-network.org to move the log from testing to staging once the log is final.
 - **Exit:** at least one witness not run by CLM cosigns every public checkpoint.
 
 ### M5. Sites can adopt it in minutes (Claude; Marco recruits sites)

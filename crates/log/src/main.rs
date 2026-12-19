@@ -394,6 +394,11 @@ async fn external_round(app: &App, cp: &Checkpoint, snap: &LogState) -> (Option<
                 if size != u64::MAX {
                     w.size = size;
                 }
+                // Refresh failed: keep the cached cosignature while it still covers this tree and
+                // clients would accept its age, so a short witness outage is not a site outage.
+                if let Some(c) = w.cached.as_ref().filter(|c| c.0 == cp.size && c.1 == cp.log_root && now().saturating_sub(c.3) < app.policy.external.max_age) {
+                    ext.push(c.2.clone());
+                }
                 w.last_error = Some(e);
             }
         }

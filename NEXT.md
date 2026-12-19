@@ -1,6 +1,6 @@
 # Next actions (priority order)
 
-Plan: docs/standardisation/ROADMAP.md (v2). M1 done 2026-12-10. Now: M2 conversations (Marco), M4 witness-network request (prepare), M5 certbot/Caddy/Traefik integrations.
+Plan: docs/standardisation/ROADMAP.md (v2). M1 done 2026-12-10. M4 done 2026-12-19 (Geomys required by all public clients; next: a second independent witness). Now: M2 conversations (Marco), M4 witness-network request (prepare), M5 certbot/Caddy/Traefik integrations.
 
 
 0. Done 2026-12-10: Let's Encrypt renewal is automatic (nginx's stock ACME module, TLS-ALPN-01 on 443; agent follows the module's state dir). The old lego/Cloudflare-token path is no longer needed; consider revoking that token (owner action).

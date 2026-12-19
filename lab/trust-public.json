@@ -15,6 +15,6 @@
   "external_witnesses": [
     "witness.navigli.sunlight.geomys.org+a3e00fe2+BNy/co4C1Hn1p+INwJrfUlgz7W55dSZReusH/GhUhJ/G"
   ],
-  "external_quorum": 0,
+  "external_quorum": 1,
   "max_external_age_secs": 3600
 }

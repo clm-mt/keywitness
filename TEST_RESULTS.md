@@ -254,3 +254,11 @@ Incident: a regex quoting error in the new nginx location made nginx restart-loo
 ## First independent witness, and a compatibility incident (2026-12-19, M4)
 - witness-network.org listed `clm.mt/keywitness/log/0` on its testing list (Rasmus, 2026-12-18). Geomys's witness `witness.navigli.sunlight.geomys.org` (vkey `…+a3e00fe2+BNy/…`) cosigns our checkpoints; an independent 15-line Python check of `/log/v0/checkpoint.note` verified the cosignature (size 6). `keywitness-monitor` with `external_quorum: 1` passes.
 - **Incident:** with the cosignature inside evidence bundles, the demo's agent (built before ADR-0014) failed with "trailing bytes after value", so the served proof stopped refreshing and KeyWitness clients would have refused the demo after the 120 s max age; about 8 minutes (≈15:52–16:00 UTC) until rollback. Released browsers/add-on have the same older decoder. Fix: external cosignatures only in checkpoint.note unless `EXTERNAL_IN_EVIDENCE=true`; agent and log redeployed; site verified (4 witnesses), monitor exit 0, litewitness interop 3/3. Risk R-WIRE-1, ADR-0014 amendment.
+
+## Independent witness required by all public clients (2026-12-19, M4 done)
+- Builds: verifier for wasm32-wasip1 (add-on), Linux x64/arm64 and Windows x64 (Min), Android arm64 JNI (Fulguris), with `external_quorum: 1` in every bundled trust file. Workspace tests 109/109 after the log change.
+- Firefox add-on 0.4.0 signed by addons.mozilla.org (unlisted). Headless Firefox against the live demo: 4/4 PASS (real site verified with 4 witnesses, impostor on :4443 refused, other sites untouched).
+- Live, after `EXTERNAL_IN_EVIDENCE=true`: `keywitness-client` with `lab/trust-public.json` (Geomys required) exit 0; :4443 `UnauthorisedKey`; with a well-formed but wrong Geomys key → `ExternalQuorum { need: 1, have: 0 }` (the requirement is enforced, not decorative); monitor exit 0.
+- Min package (linux-arm64) bundled verifier: real site ok (4 witnesses), :4443 UnauthorisedKey, wrong Geomys key ExternalQuorum.
+- Fulguris APK: contains the new JNI library (hash matches build) and the trust file with `external_quorum: 1`. **Not run on a device or emulator this time.**
+- Downloads replaced; live SHA256SUMS matches.

@@ -1,4 +1,9 @@
 # Changelog
+## 0.7.0 — 2026-12-19
+- First independent witness: witness-network.org testing list; Geomys (witness.navigli.sunlight.geomys.org) cosigns every checkpoint of `clm.mt/keywitness/log/0`.
+- Public clients require it: `external_quorum: 1` in `lab/trust-public.json`, Firefox add-on 0.4.0 (Mozilla-signed), Min and Fulguris builds. A proof without Geomys's cosignature is refused (`ExternalQuorum`).
+- Log: `EXTERNAL_IN_EVIDENCE` (cosignatures inside evidence; default off, see ADR-0014 amendment); a failed refresh reuses the cached external cosignature while it covers the same tree and is within `max_external_age_secs`.
+- Incident 2026-12-19 (~8 min stale demo proof) and risks R-WIRE-1, R-WIT-EXT-1.
 ## 0.6.0 — 2026-12-10
 - Roadmap v2 (ADR-0015): product track first (rotation-safe pinning for owners' own clients), browser standard as destination; scope freeze.
 - `required_witnesses` in trust policies (draft -01 §9.4 step 5, §11); adversarial R01–R04; 34 test vectors.
